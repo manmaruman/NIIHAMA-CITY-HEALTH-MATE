@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活動報告 | 新居浜市食生活改善推進協議会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:#1a1a1a;line-height:1.7;background:#fff}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-size:14px;font-weight:700;color:#FF8C00;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:13px;color:#555;text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#FF8C00;font-weight:700}
+.nav-cta{background:#FF8C00;color:#fff;font-size:13px;padding:8px 16px;border-radius:20px;text-decoration:none}
+
+/* ページヘッダー */
+.page-header{margin-top:60px;background:#FFF8F0;padding:48px 24px;text-align:center}
+.page-header .label{font-size:12px;letter-spacing:3px;color:#FF8C00;font-weight:700;margin-bottom:8px}
+.page-header h1{font-size:clamp(24px,3vw,36px);font-weight:700;color:#1a1a1a}
+.page-header p{font-size:14px;color:#777;margin-top:8px}
+
+.container{max-width:900px;margin:0 auto;padding:48px 24px 80px}
+
+/* フィルター */
+.filter-bar{padding:0 0 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filter-btn{border:1.5px solid #e5e7eb;background:#fff;color:#555;font-size:13px;font-family:'Noto Sans JP',sans-serif;padding:6px 16px;border-radius:20px;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{border-color:#FF8C00;background:#FF8C00;color:#fff}
+
+/* 報告カード */
+.reports-list{display:flex;flex-direction:column;gap:24px}
+.report-card{background:#fff;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden;display:flex;gap:0;transition:box-shadow .2s}
+.report-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.09)}
+.report-img-wrap{width:220px;flex-shrink:0;background:#FFF4E6;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:48px}
+.report-img-wrap img{width:100%;height:100%;object-fit:cover}
+.report-body{padding:24px 28px;flex:1;min-width:0}
+.report-meta{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.report-date{font-size:12px;color:#999}
+.report-tag{display:inline-block;background:#FFF4E6;color:#FF8C00;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px}
+.report-body h2{font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:8px;line-height:1.4}
+.report-body p{font-size:14px;color:#555;line-height:1.8}
+.report-card.no-img .report-body{padding-left:28px}
+
+/* 空状態 */
+.empty{text-align:center;padding:80px 0;color:#bbb;font-size:14px}
+.empty-icon{font-size:48px;margin-bottom:16px}
+
+/* ローディング */
+.loading{text-align:center;padding:60px 0;color:#999;font-size:14px}
+
+/* フッター */
+footer{background:#CC6F00;color:#fff;padding:32px 24px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,0.7);margin-top:6px}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .report-card{flex-direction:column}
+  .report-img-wrap{width:100%;height:200px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span>🌿</span>ヘルスメイト通信</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">私たちについて</a></li>
+    <li><a href="index.html#activities">活動内容</a></li>
+    <li><a href="index.html#calendar">活動予定</a></li>
+    <li><a href="recipes.html">レシピ</a></li>
+    <li><a href="reports.html" class="active">活動報告</a></li>
+    <li><a href="branches.html">支部情報</a></li>
+    <li><a href="index.html#contact">お問い合わせ</a></li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">お問い合わせ</a>
+</nav>
+
+<div class="page-header">
+  <div class="label">ACTIVITY REPORTS</div>
+  <h1>活動報告</h1>
+  <p>料理教室・食育活動・健康イベントの報告をご覧いただけます</p>
+</div>
+
+<div class="container">
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-cat="すべて">すべて</button>
+    <button class="filter-btn" data-cat="料理教室">料理教室</button>
+    <button class="filter-btn" data-cat="食育活動">食育活動</button>
+    <button class="filter-btn" data-cat="イベント">イベント</button>
+    <button class="filter-btn" data-cat="その他">その他</button>
+  </div>
+  <div id="reports-list" class="reports-list">
+    <div class="loading">読み込んでいます…</div>
+  </div>
+</div>
+
+<footer>
+  <div class="nav-logo" style="justify-content:center;margin-bottom:8px;color:#fff;">🌿 新居浜市食生活改善推進協議会</div>
+  <p>© 2026 新居浜市食生活改善推進協議会 All rights reserved.</p>
+</footer>
+
+<script>
+// ============================================================
+// スプレッドシートのCSV公開URLをここに設定してください
+// 列順: No, 日付, タイトル, カテゴリ, 内容, 画像URL, 公開
+// ============================================================
+const REPORTS_CSV_URL = '';
+
+let allReports = [];
+let currentCat = 'すべて';
+
+async function loadReports() {
+  const list = document.getElementById('reports-list');
+  if (!REPORTS_CSV_URL) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">📋</div>
+        <p>活動報告はまだ登録されていません</p>
+      </div>`;
+    return;
+  }
+  try {
+    const res = await fetch(REPORTS_CSV_URL);
+    const text = await res.text();
+    const rows = parseCSV(text).slice(1);
+    allReports = rows
+      .filter(r => r[6] && r[6].trim() === '公開')
+      .map(r => ({
+        no: r[0],
+        date: r[1],
+        title: r[2],
+        cat: r[3] || 'その他',
+        body: r[4],
+        img: r[5],
+      }));
+    renderReports();
+  } catch(e) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><p>読み込みに失敗しました</p></div>';
+  }
+}
+
+function renderReports() {
+  const list = document.getElementById('reports-list');
+  const filtered = currentCat === 'すべて' ? allReports : allReports.filter(r => r.cat === currentCat);
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">📋</div><p>該当する活動報告がありません</p></div>';
+    return;
+  }
+  list.innerHTML = filtered.map(r => {
+    const imgHtml = r.img
+      ? `<div class="report-img-wrap"><img src="${convertDriveUrl(r.img)}" alt="${r.title}"></div>`
+      : '';
+    return `
+      <div class="report-card${r.img ? '' : ' no-img'}">
+        ${imgHtml}
+        <div class="report-body">
+          <div class="report-meta">
+            <span class="report-date">${r.date}</span>
+            <span class="report-tag">${r.cat}</span>
+          </div>
+          <h2>${r.title}</h2>
+          <p>${r.body.replace(/\n/g, '<br>')}</p>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function convertDriveUrl(url) {
+  const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  return match ? `https://drive.google.com/uc?export=view&id=${match[1]}` : url;
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let cells = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i+1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQ = false; }
+      else { cur += ch; }
+    } else {
+      if (ch === '"') { inQ = true; }
+      else if (ch === ',') { cells.push(cur.trim()); cur = ''; }
+      else if (ch === '\n') {
+        cells.push(cur.trim()); cur = '';
+        if (cells.some(c => c)) rows.push(cells);
+        cells = [];
+      } else if (ch !== '\r') { cur += ch; }
+    }
+  }
+  if (cur || cells.length) { cells.push(cur.trim()); if (cells.some(c => c)) rows.push(cells); }
+  return rows;
+}
+
+document.getElementById('filter-bar').addEventListener('click', e => {
+  if (!e.target.matches('.filter-btn')) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  currentCat = e.target.dataset.cat;
+  renderReports();
+});
+
+loadReports();
+</script>
+</body>
+</html>
